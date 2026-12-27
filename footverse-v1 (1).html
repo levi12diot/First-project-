@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<title>FootVerse — Premier League Hub</title>
+<style>
+:root{--bg:#080d0b;--panel:#101914;--panel2:#142019;--line:#26352b;--muted:#9aaa9f;--text:#f1f7f2;--green:#b7f36b;--green2:#7dc83e;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3422 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 24px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.09em;font-size:21px}.mark{width:36px;height:36px;border-radius:11px;background:var(--green);color:#10180d;display:grid;place-items:center;font-weight:1000;font-size:20px}.brand span:last-child{color:var(--green)}.topright{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.live-dot{width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;margin-right:6px;box-shadow:0 0 12px var(--green)}
+.hero{padding:38px 0 26px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.02;margin:10px 0 10px;letter-spacing:-.045em}.hero p{color:var(--muted);margin:0;max-width:560px}.season{border:1px solid var(--line);background:#101a13;padding:11px 14px;border-radius:12px;color:var(--muted);font-size:12px;white-space:nowrap}.season strong{color:var(--text);display:block;font-size:15px}
+.notice{border:1px solid #465b37;background:#172316;color:#d7e8c9;padding:11px 14px;border-radius:10px;font-size:12px;margin:5px 0 20px}.notice b{color:var(--green)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 18px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 15px;border-radius:9px;white-space:nowrap;font-weight:700;font-size:13px}.tab.active{background:var(--green);border-color:var(--green);color:#10180d}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#121d16,#0e1511);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.card h2{font-size:14px;margin:0 0 14px;letter-spacing:.01em}.sub{color:var(--muted);font-size:11px;font-weight:500;margin-left:6px}.stat{grid-column:span 3}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:28px;font-weight:850;letter-spacing:-.04em;margin:5px 0 0}.stat .foot{color:var(--green);font-size:11px;margin-top:4px}.wide{grid-column:span 8}.side{grid-column:span 4}.half{grid-column:span 6}.full{grid-column:1/-1}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th{color:var(--muted);font-weight:600;text-align:right;padding:8px 7px;border-bottom:1px solid var(--line)}.table th:first-child,.table td:first-child{text-align:left}.table td{padding:10px 7px;text-align:right;border-bottom:1px solid #202d24}.table tr:last-child td{border:0}.club{display:flex;align-items:center;gap:9px;text-align:left;font-weight:700}.crest{width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:#25372a;color:var(--green);font-size:10px;font-weight:900}.pos{color:var(--muted);width:18px;display:inline-block;font-weight:600}.up{color:var(--green)}.down{color:var(--red)}
+.scorer{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #202d24}.scorer:last-child{border:0}.avatar{width:34px;height:34px;border-radius:50%;background:#26392a;color:var(--green);display:grid;place-items:center;font-weight:800;font-size:11px}.scorer-info{flex:1;min-width:0}.scorer-info b{display:block;font-size:12px}.scorer-info small{color:var(--muted);font-size:10px}.goals{font-weight:850;color:var(--green);font-size:17px}
+.barrow{display:grid;grid-template-columns:90px 1fr 26px;gap:9px;align-items:center;margin:12px 0;font-size:11px}.track{height:7px;background:#26342a;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:10px}
+.search{width:100%;border:1px solid var(--line);background:#0a110c;color:var(--text);padding:11px 12px;border-radius:9px;outline:none;margin-bottom:12px}.search:focus{border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}.empty{color:var(--muted);padding:22px;text-align:center}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.wrap{padding:16px}.hero{align-items:start;flex-direction:column;padding-top:28px}.stat{grid-column:span 6}.wide,.side,.half{grid-column:1/-1}.table{font-size:11px}.table th,.table td{padding:8px 4px}.hide-mobile{display:none}.topright .desktop{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="mark">F</div><div>FOOT<span>VERSE</span></div></div>
+  <div class="topright"><span><i class="live-dot"></i> PREMIER LEAGUE HUB</span><span class="desktop">BETA • v1.0</span></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">The beautiful game, by the numbers</div><h1>Premier League<br><span style="color:var(--green)">Central.</span></h1><p>Your home for league tables, player performance and team analytics — all in one place.</p></div>
+  <div class="season"><strong>2026 / 27</strong>Season workspace</div>
+</section>
+<div class="notice"><b>DEMO VERSION:</b> The figures and rankings below are sample data for testing the app interface. They are not live or official Premier League statistics.</div>
+<nav class="tabs" aria-label="Dashboard sections">
+  <button class="tab active" data-tab="overview">Overview</button>
+  <button class="tab" data-tab="table">League table</button>
+  <button class="tab" data-tab="players">Player stats</button>
+  <button class="tab" data-tab="teams">Team stats</button>
+</nav>
+<section id="overview" class="panel active">
+  <div class="grid">
+    <article class="card stat"><div class="label">Matches played</div><div class="value">180</div><div class="foot">Sample league data</div></article>
+    <article class="card stat"><div class="label">Total goals</div><div class="value">512</div><div class="foot">2.84 goals / match</div></article>
+    <article class="card stat"><div class="label">Clean sheets</div><div class="value">48</div><div class="foot">Across all clubs</div></article>
+    <article class="card stat"><div class="label">Top scorer</div><div class="value">18</div><div class="foot">Sample player stats</div></article>
+    <article class="card wide"><h2>League table <span class="sub">TOP 5 • SAMPLE</span></h2><div id="miniTable"></div></article>
+    <article class="card side"><h2>Golden boot race <span class="sub">SAMPLE</span></h2><div id="topScorers"></div></article>
+    <article class="card half"><h2>Goals scored <span class="sub">TEAM COMPARISON</span></h2><div id="goalBars"></div></article>
+    <article class="card half"><h2>Quick notes</h2><p style="color:var(--muted);font-size:12px;margin:0">Explore the tabs to browse the sample standings, player leaders and team performance. Search is available in the player and team sections.</p><p style="color:var(--green);font-size:12px;margin:14px 0 0">Built for football fans. Made to grow with the community.</p></article>
+  </div>
+</section>
+<section id="table" class="panel">
+  <article class="card full"><h2>Premier League standings <span class="sub">SAMPLE DATA</span></h2><div id="fullTable"></div></article>
+</section>
+<section id="players" class="panel">
+  <article class="card full"><h2>Player statistics <span class="sub">SAMPLE DATA</span></h2><input id="playerSearch" class="search" placeholder="Search player or club…" aria-label="Search players"><div id="playerTable"></div></article>
+</section>
+<section id="teams" class="panel">
+  <article class="card full"><h2>Team performance <span class="sub">SAMPLE DATA</span></h2><input id="teamSearch" class="search" placeholder="Search club…" aria-label="Search teams"><div id="teamTable"></div></article>
+</section>
+<footer class="footer"><span>© 2026 FootVerse • Independent fan project</span><span>Version 1.0 • Demo data only</span></footer>
+</div>
+<script>
+const clubs=[
+ {name:"Arsenal",short:"ARS",p:18,w:13,d:3,l:2,gf:39,ga:15,pts:42},
+ {name:"Liverpool",short:"LIV",p:18,w:12,d:4,l:2,gf:38,ga:18,pts:40},
+ {name:"Manchester City",short:"MCI",p:18,w:12,d:3,l:3,gf:41,ga:20,pts:39},
+ {name:"Aston Villa",short:"AVL",p:18,w:10,d:4,l:4,gf:34,ga:23,pts:34},
+ {name:"Tottenham",short:"TOT",p:18,w:10,d:3,l:5,gf:36,ga:28,pts:33},
+ {name:"Manchester United",short:"MUN",p:18,w:9,d:3,l:6,gf:27,ga:25,pts:30},
+ {name:"Newcastle United",short:"NEW",p:18,w:8,d:4,l:6,gf:35,ga:29,pts:28},
+ {name:"Brighton",short:"BHA",p:18,w:7,d:5,l:6,gf:33,ga:30,pts:26}
+];
+const players=[
+ {name:"Alex Morgan",club:"Arsenal",apps:17,g:18,a:6},
+ {name:"Jamie Carter",club:"Liverpool",apps:18,g:15,a:8},
+ {name:"Daniel Silva",club:"Manchester City",apps:16,g:13,a:7},
+ {name:"Leo Bennett",club:"Tottenham",apps:18,g:11,a:5},
+ {name:"Marcus Reed",club:"Aston Villa",apps:17,g:10,a:4},
+ {name:"Noah Williams",club:"Newcastle United",apps:16,g:9,a:6},
+ {name:"Ethan Cole",club:"Manchester United",apps:18,g:8,a:3},
+ {name:"Oliver James",club:"Brighton",apps:15,g:7,a:7}
+];
+function tableHTML(rows){return `<table class="table"><thead><tr><th>#</th><th style="text-align:left">Club</th><th>P</th><th class="hide-mobile">W</th><th class="hide-mobile">D</th><th class="hide-mobile">L</th><th>GD</th><th>Pts</th></tr></thead><tbody>${rows.map((c,i)=>`<tr><td><span class="pos">${i+1}</span></td><td><div class="club"><span class="crest">${c.short}</span>${c.name}</div></td><td>${c.p}</td><td class="hide-mobile">${c.w}</td><td class="hide-mobile">${c.d}</td><td class="hide-mobile">${c.l}</td><td class="${c.gf-c.ga>=0?'up':'down'}">${c.gf-c.ga>0?'+':''}${c.gf-c.ga}</td><td><b>${c.pts}</b></td></tr>`).join("")}</tbody></table>`}
+document.getElementById("miniTable").innerHTML=tableHTML(clubs.slice(0,5));
+document.getElementById("fullTable").innerHTML=tableHTML(clubs);
+document.getElementById("topScorers").innerHTML=players.slice(0,5).map((p,i)=>`<div class="scorer"><div class="avatar">${p.name.split(" ").map(x=>x[0]).join("")}</div><div class="scorer-info"><b>${p.name}</b><small>${p.club}</small></div><div class="goals">${p.g}</div></div>`).join("");
+document.getElementById("goalBars").innerHTML=clubs.slice(0,5).map(c=>`<div class="barrow"><span>${c.name}</span><div class="track"><div class="fill" style="width:${c.gf/45*100}%"></div></div><b>${c.gf}</b></div>`).join("");
+function renderPlayers(filter=""){const list=players.filter(p=>(p.name+" "+p.club).toLowerCase().includes(filter.toLowerCase()));document.getElementById("playerTable").innerHTML=list.length?`<table class="table"><thead><tr><th style="text-align:left">Player</th><th style="text-align:left">Club</th><th>Apps</th><th>Goals</th><th>Assists</th></tr></thead><tbody>${list.map(p=>`<tr><td style="text-align:left"><b>${p.name}</b></td><td style="text-align:left">${p.club}</td><td>${p.apps}</td><td><b>${p.g}</b></td><td>${p.a}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">No players found.</div>`}
+function renderTeams(filter=""){const list=clubs.filter(c=>c.name.toLowerCase().includes(filter.toLowerCase()));document.getElementById("teamTable").innerHTML=list.length?`<table class="table"><thead><tr><th style="text-align:left">Club</th><th>Played</th><th>Goals for</th><th>Goals against</th><th>Points</th></tr></thead><tbody>${list.map(c=>`<tr><td style="text-align:left"><div class="club"><span class="crest">${c.short}</span>${c.name}</div></td><td>${c.p}</td><td>${c.gf}</td><td>${c.ga}</td><td><b>${c.pts}</b></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No clubs found.</div>`}
+renderPlayers();renderTeams();
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));btn.classList.add("active");document.getElementById(btn.dataset.tab).classList.add("active")}));
+document.getElementById("playerSearch").addEventListener("input",e=>renderPlayers(e.target.value));
+document.getElementById("teamSearch").addEventListener("input",e=>renderTeams(e.target.value));
+</script>
+</body>
+</html>
